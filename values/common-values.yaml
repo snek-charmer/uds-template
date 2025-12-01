@@ -15,4 +15,7 @@
 #   postgresqlUsername: ###ZARF_VAR_EXAMPLE_DB_USERNAME###
 #   postgresqlDatabase: ###ZARF_VAR_EXAMPLE_DB_NAME###
 #   service:
-#     port: 5432
+#     port: 543
+
+crds:
+  enabled: true

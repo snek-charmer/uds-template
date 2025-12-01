@@ -6,7 +6,7 @@ domain: "###ZARF_VAR_DOMAIN###"
 sso:
   enabled: false
   protocol: saml
-  secretName: #TEMPLATE_APPLICATION_NAME#-sso
+  secretName: cert-manager-sso
   adminGroups: ["/#TEMPLATE_APPLICATION_DISPLAY_NAME# Admin", "/UDS Core/Admin"]
   saml:
     providerName: "#TEMPLATE_APPLICATION_DISPLAY_NAME#"

@@ -4,24 +4,38 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/defenseunicorns/zarf/main/zarf.schema.json
 kind: ZarfPackageConfig
 metadata:
-  name: #TEMPLATE_APPLICATION_NAME#-common
-  description: "UDS #TEMPLATE_APPLICATION_DISPLAY_NAME# Common Package"
+  name: cert-manager-common
+  description: "UDS Cert-Manager Common Package"
 
 components:
-  - name: #TEMPLATE_APPLICATION_NAME#
+  - name: cert-manager
     required: true
+    images:
+      - quay.io/jetstack/cert-manager-cainjector:v1.19.1
+      - quay.io/jetstack/cert-manager-controller:v1.19.1
+      - quay.io/jetstack/cert-manager-startupapicheck:v1.19.1
+      - quay.io/jetstack/cert-manager-webhook:v1.19.1
+      # Possible images - cert-manager
+      - quay.io/jetstack/cert-manager-acmesolver:v1.19.1
+      # Cosign artifacts for images - cert-manager
+      - quay.io/jetstack/cert-manager-cainjector:sha256-c7898aece8fb08102fca0b37683e37cb94e0a77c0d15b8e3c9128f6c04c868e0.sig
+      - quay.io/jetstack/cert-manager-controller:sha256-cd49e769e18ada1fd7b9a9bacc87c90db24c65cbfd4bf71694dda7ed40e91187.sig
+      - quay.io/jetstack/cert-manager-startupapicheck:sha256-96a82fa28b14fa0307377111f17adeb5888e313c60445074a775b495dbb07d08.sig
+      - quay.io/jetstack/cert-manager-webhook:sha256-f5bfe77541e38978aec53cc6eb924d190e1fe923c98b2582e6ccf5edf6c02cce.sig
+      - quay.io/jetstack/cert-manager-acmesolver:sha256-35ed1103cb49a3e1fc2438de84f304e3fbdeb53e0366f6b1bc2ec9b2e57462db.sig
     charts:
-      - name: uds-#TEMPLATE_APPLICATION_NAME#-config
-        namespace: #TEMPLATE_APPLICATION_NAME#
+      - name: uds-cert-manager-config
+        namespace: cert-manager
         version: 0.1.0
         localPath: ../chart
-      - name: #TEMPLATE_APPLICATION_NAME#
-        namespace: #TEMPLATE_APPLICATION_NAME#
-        url: #TEMPLATE_CHART_REPO#
+      - name: cert-manager
+        namespace: cert-manager
+        url: oci://quay.io/jetstack/charts/cert-manager
         gitPath: chart
-        version: 1.2.3
-        valuesFiles:
+        version: v1.19.1
+        valuesFiles: 
           - ../values/common-values.yaml
+        
 
 # You only need onDeploy.after.wait.cluster actions for non-UDS resources — items Zarf can’t automatically interpret, such as:
 # Custom CRDs from third-party operators that don’t use kstatus

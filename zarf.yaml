@@ -4,11 +4,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/defenseunicorns/zarf/main/zarf.schema.json
 kind: ZarfPackageConfig
 metadata:
-  name: #TEMPLATE_APPLICATION_NAME#
-  description: "UDS #TEMPLATE_APPLICATION_DISPLAY_NAME# package"
+  name: cert-manager
+  description: "UDS Cert Manager package"
   version: "dev"
   annotations:
-    dev.uds.title: #TEMPLATE_APPLICATION_DISPLAY_NAME#
+    dev.uds.title: Cert Manager
     dev.uds.tagline: ""
     dev.uds.categories: ""
     dev.uds.keywords: ""
@@ -25,22 +25,22 @@ variables:
     default: "example_db_endpoint"
 
 components:
-  - name: #TEMPLATE_APPLICATION_NAME#
+  - name: cert-manager
     required: true
-    description: "Deploy #TEMPLATE_APPLICATION_DISPLAY_NAME#"
+    description: "Deploy Cert Manager"
     import:
       path: common
     only:
       flavor: upstream
     charts:
-      - name: #TEMPLATE_APPLICATION_NAME#
+      - name: cert-manager
         valuesFiles:
           - values/upstream-values.yaml
     images: []
 
-  - name: #TEMPLATE_APPLICATION_NAME#
+  - name: cert-manager
     required: true
-    description: "Deploy #TEMPLATE_APPLICATION_DISPLAY_NAME#"
+    description: "Deploy Cert Manager"
     import:
       path: common
     only:
@@ -48,20 +48,20 @@ components:
       cluster:
         architecture: amd64
     charts:
-      - name: #TEMPLATE_APPLICATION_NAME#
+      - name: cert-manager
         valuesFiles:
           - values/registry1-values.yaml
     images: []
 
-  - name: #TEMPLATE_APPLICATION_NAME#
+  - name: cert-manager
     required: true
-    description: "Deploy #TEMPLATE_APPLICATION_DISPLAY_NAME#"
+    description: "Deploy Cert Manager"
     import:
       path: common
     only:
       flavor: unicorn
     charts:
-      - name: #TEMPLATE_APPLICATION_NAME#
+      - name: cert-manager
         valuesFiles:
           - values/unicorn-values.yaml
     images: []

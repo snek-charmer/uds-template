@@ -4,15 +4,15 @@
 apiVersion: uds.dev/v1alpha1
 kind: Package
 metadata:
-  name: #TEMPLATE_APPLICATION_NAME#
+  name: cert-manager
   namespace: {{ .Release.Namespace }}
 spec:
   {{- if .Values.sso.enabled }}
   sso:
     - name: #TEMPLATE_APPLICATION_DISPLAY_NAME# Login
-      clientId: uds-package-#TEMPLATE_APPLICATION_NAME#
+      clientId: uds-package-cert-manager
       redirectUris:
-        - "https://#TEMPLATE_APPLICATION_NAME#.{{ .Values.domain }}/oauth2/callback/saml"
+        - "https://cert-manager.{{ .Values.domain }}/oauth2/callback/saml"
       protocol: saml
       defaultClientScopes:
         - "mapper-saml-email-email"
@@ -25,7 +25,7 @@ spec:
       secretName: {{ .Values.sso.secretName }}
       # This secret template configures sso for the application. Will need updated based on application required configuration
       secretTemplate:
-        #TEMPLATE_APPLICATION_NAME#.sso.config.key: |
+        cert-manager.sso.config.key: |
             example.auth.saml.enabled: {{ .Values.sso.enabled }}
             example.auth.saml.applicationId: clientField(clientId)
             example.auth.saml.providerName: {{ .Values.sso.saml.providerName }}
@@ -41,11 +41,11 @@ spec:
     serviceMesh:
       mode: ambient
     expose:
-      - service: #TEMPLATE_APPLICATION_NAME#
+      - service: cert-manager
         podLabels:
-          app: #TEMPLATE_APPLICATION_NAME#
+          app: cert-manager
         gateway: tenant
-        host: #TEMPLATE_APPLICATION_NAME#
+        host: cert-manager
         port: 1234
     allow:
       - direction: Ingress
